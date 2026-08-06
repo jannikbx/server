@@ -44,6 +44,13 @@ interface IShareSourceType {
 	public function getSourceMetadata(string $source): ?IShareSourceMetadata;
 
 	/**
+	 * @param non-empty-string[] $sources
+	 * @return array<non-empty-string, IShareSourceMetadata>
+	 * @experimental 35.0.0
+	 */
+	public function getSourcesMetadata(array $sources): array;
+
+	/**
 	 * @param non-empty-string $userId
 	 * @param non-empty-string $source
 	 * @experimental 35.0.0

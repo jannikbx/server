@@ -49,6 +49,13 @@ class TestShareSourceType1 implements IShareSourceType {
 	}
 
 	#[\Override]
+	public function getSourcesMetadata(array $sources): array {
+		$metas = array_map($this->getSourceMetadata(...), $sources);
+		$metas = array_combine($sources, $metas);
+		return array_filter($metas);
+	}
+
+	#[\Override]
 	public function getSourceInteractionResource(string $userId, string $source): InteractionResource {
 		return new TestInteractionResource($source);
 	}

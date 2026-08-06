@@ -28,10 +28,7 @@ final readonly class NodeShareSourceMetadata implements IShareSourceMetadata {
 	#[\Override]
 	public function getDisplayName(): string {
 		$name = $this->cacheEntry->getName();
-		if ($name === '') {
-			throw new \RuntimeException('Root node can\'t be shared');
-		}
-		return $name;
+		return $name !== '' ? $name: (string)$this->cacheEntry->getId();
 	}
 
 	#[\Override]
