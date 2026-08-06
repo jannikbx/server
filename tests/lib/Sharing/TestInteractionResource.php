@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Test\Sharing;
 
 use OCP\Interaction\InteractionResource;
+use OCP\IUser;
 
 final readonly class TestInteractionResource implements InteractionResource {
 	public function __construct(

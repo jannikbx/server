@@ -15,6 +15,7 @@ use OCP\Files\IRootFolder;
 use OCP\Files\Mount\IMovableMount;
 use OCP\Files\Node;
 use OCP\Interaction\InteractionResource;
+use OCP\IUser;
 use OCP\Server;
 use RuntimeException;
 
@@ -30,7 +31,7 @@ final class NodeResource implements InteractionResource {
 	 */
 	public function __construct(
 		public readonly int $nodeId,
-		private readonly string $userId,
+		private readonly IUser $user,
 		private ?Node $node = null,
 		/** @var ?int-mask-of<Constants::PERMISSION_*> $nodePermissions */
 		private ?int $nodePermissions = null,
@@ -47,7 +48,7 @@ final class NodeResource implements InteractionResource {
 			return $this->node;
 		}
 
-		$node = Server::get(IRootFolder::class)->getUserFolder($this->userId)->getFirstNodeById($this->nodeId);
+		$node = Server::get(IRootFolder::class)->getUserFolder($this->user->getUID())->getFirstNodeById($this->nodeId);
 		if ($node === null) {
 			throw new RuntimeException('Node does not exist: ' . $this->nodeId);
 		}
@@ -66,7 +67,7 @@ final class NodeResource implements InteractionResource {
 			return $this->nodePermissions;
 		}
 
-		$nodes = Server::get(IRootFolder::class)->getUserFolder($this->userId)->getById($this->nodeId);
+		$nodes = Server::get(IRootFolder::class)->getUserFolder($this->user->getUID())->getById($this->nodeId);
 		if ($nodes === []) {
 			throw new RuntimeException('Node does not exist: ' . $this->nodeId);
 		}
